@@ -10,6 +10,7 @@
 @font-face{font-family:"Cormorant Garamond";font-weight:400;font-display:swap;src:url(fonts/cormorant-400.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-500.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:300;font-display:swap;src:url(fonts/cormorant-300.woff2) format("woff2")}
+@font-face{font-family:"Imperial Script";font-display:swap;src:url(fonts/imperial.woff2) format("woff2")}
 :root{color-scheme:light;--hvit:#fff;--sort:#141414;--graa:#5c5c5c;--strek:#cfcfcf}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -30,6 +31,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 <body>
 <style>
 .topp{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(24px,4vw,48px)}
+.monogram{font:400 clamp(92px,11vw,124px)/1.15 "Imperial Script",cursive;color:#333;position:relative;left:-.15em}.monogram span+span{margin-left:-.12em}
 h1{font-size:clamp(32px,6vw,60px);letter-spacing:.07em;text-transform:uppercase;margin:.3em 16px .35em}
 .dato{font-size:22px;padding:0 16px}
 nav{position:sticky;top:0;z-index:2;background:var(--hvit);display:flex;justify-content:center;gap:clamp(2px,3vw,30px);padding:10px 8px}
@@ -41,6 +43,7 @@ nav a:hover{border-color:var(--sort)}
 <nav aria-label="Meny"><a href="#program">Program</a><a href="#praktisk">Praktisk</a><a href="#onsker">Ønskeliste</a><a href="#svar">RSVP</a></nav>
 <div class="forside" id="hjem">
 <header class="topp">
+<div class="monogram" aria-hidden="true"><span>A</span><span>H</span></div>
 <h1>Andreas &amp; Helene</h1>
 <p class="dato">Lørdag 12. juni 2027, Oslo</p>
 <p class="dato" id="nedtelling"></p>
@@ -172,8 +175,8 @@ nav a:hover{border-color:var(--sort)}
 </div></section>
 </main>
 
-<style>footer{text-align:center;padding:56px 18px 64px}footer .navn{font-size:36px;font-weight:300}</style>
-<footer><p class="navn">Andreas &amp; Helene</p><p>12. juni 2027</p><p><a href="#hjem">Til toppen</a></p></footer>
+<style>footer{text-align:center;padding:56px 18px 64px}footer .monogram{font-size:76px}</style>
+<footer><div class="monogram" aria-hidden="true"><span>A</span><span>H</span></div><p>12. juni 2027</p><p><a href="#hjem">Til toppen</a></p></footer>
 
 <script>
 {
