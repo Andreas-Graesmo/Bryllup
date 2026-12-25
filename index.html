@@ -23,6 +23,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .band{padding:clamp(32px,4.4vw,54px) max(5vw,18px)}
 .inn{max-width:1080px;margin:auto}
+h2,.program,.praktisk,.onsker,#frist{text-align:center;text-wrap:balance}
 .knapp{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 30px;background:var(--blekk);color:var(--krem);border:1px solid var(--blekk);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
 .knapp:hover{background:var(--krem);color:var(--blekk)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -88,12 +89,11 @@ nav a:hover{border-color:var(--blekk)}
 </section>
 
 <style>
-.program ol{list-style:none;margin:0;padding:0}
-.program li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 36px;padding:0 0 38px}
-.program li:last-child{padding-bottom:0}
+.program ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.program li{display:flex;flex-direction:column;gap:14px}
 .program h3{margin-bottom:6px}
 .program .tid,.program .sted{font-weight:500;color:var(--blekk)}
-@media(max-width:760px){.program li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.program ol{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band program" id="program"><div class="inn">
 <h2>Program</h2>
@@ -112,7 +112,7 @@ nav a:hover{border-color:var(--blekk)}
 
 <style>
 .praktisk dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
-.praktisk dt{font-size:34px;line-height:1.2;margin-bottom:6px}.praktisk dd{margin:0;max-width:32em;overflow-wrap:anywhere}
+.praktisk dt{font-size:34px;line-height:1.2;margin-bottom:6px}.praktisk dd{margin:0 auto;max-width:32em;overflow-wrap:anywhere}
 @media(max-width:700px){.praktisk dl{grid-template-columns:minmax(0,1fr);gap:30px}}
 </style>
 <section class="band praktisk" id="praktisk"><div class="inn">
@@ -126,8 +126,8 @@ nav a:hover{border-color:var(--blekk)}
 </div></section>
 
 <style>
-.onsker p{max-width:34em}
-.onsker ul{list-style:none;margin:14px 0 0;padding:0;max-width:34em}.onsker li{display:flex;justify-content:space-between;gap:20px;padding:8px 0}
+.onsker p{max-width:34em;margin:auto}
+.onsker ul{list-style:none;margin:14px auto 0;padding:0;max-width:34em}.onsker li{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:8px 0}
 
 </style>
 <section class="band onsker" id="onsker"><div class="inn">
@@ -150,7 +150,7 @@ nav a:hover{border-color:var(--blekk)}
 .svar .valg:has(:checked){background:var(--blekk);color:var(--krem)}
 .svar .valg:has(:focus-visible){outline:2px solid var(--blekk);outline-offset:3px}
 .svar .valg input{width:20px;height:20px;accent-color:#777;margin:0;flex:none}
-.svar #status{font-weight:500;color:var(--blekk)}.svar #status:empty{display:none}
+.svar #status{text-align:center;font-weight:500;color:var(--blekk)}.svar #status:empty{display:none}
 .svar [hidden]{display:none}
 @media(max-width:560px){.svar form,.svar fieldset{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -166,7 +166,7 @@ nav a:hover{border-color:var(--blekk)}
 <div class="hel" data-ja><label for="folge">Andre du svarer for</label><textarea id="folge" name="folge"></textarea><small>Skriv ett navn per linje.</small></div>
 <div class="hel" data-ja><label for="allergi">Allergier eller mat dere ikke spiser</label><input id="allergi" name="allergi"><small>Skriv hvem det gjelder. Vi deler det bare med kjøkkenet.</small></div>
 <div class="hel"><label for="hilsen">Hilsen til oss</label><textarea id="hilsen" name="hilsen"></textarea></div>
-<div class="hel"><button class="knapp" id="send">Send svar</button></div>
+<div class="hel" style="text-align:center"><button class="knapp" id="send">Send svar</button></div>
 <p class="hel" id="status" role="status"></p>
 </form>
 </div></section>
