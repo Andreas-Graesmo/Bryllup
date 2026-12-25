@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Andreas og Helene</title>
-<meta name="claude:search" content="Bryllupsnettside for Andreas og Helene, 12. juni 2027 i Oslo. Gjester finner program, steder, praktisk informasjon, ønskeliste og svarskjema (RSVP). Klassisk sort-hvit side med monogram og tegning av et brudepar foran kirkevinduer. Wedding website.">
+<meta name="claude:search" content="Bryllupsnettside for Andreas og Helene, 12. juni 2027 i Oslo. Gjester finner program, steder, praktisk informasjon, ønskeliste og svarskjema (RSVP). Klassisk hvit side med tegning av et brudepar foran kirkevinduer. Wedding website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
 @font-face{font-family:"Cormorant Garamond";font-weight:400;font-display:swap;src:url(fonts/cormorant-400.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-500.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format("woff2")}
-@font-face{font-family:"Pinyon Script";font-display:swap;src:url(fonts/pinyon.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:300;font-display:swap;src:url(fonts/cormorant-300.woff2) format("woff2")}
 :root{color-scheme:light;--hvit:#fff;--sort:#141414;--graa:#5c5c5c;--strek:#cfcfcf}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--hvit);color:var(--sort);font:500 20px/1.5 "Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--hvit);color:var(--sort);font:400 20px/1.5 "Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2{font-weight:400;line-height:1.08}
+h1,h2{font-weight:300;line-height:1.08}
 h2{font-size:clamp(36px,5vw,52px);margin-bottom:.7em}
-h3{font-size:28px;font-weight:500;line-height:1.15}
+h3{font-size:28px;font-weight:400;line-height:1.15}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .band{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 .inn{max-width:1080px;margin:auto}
-.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 30px;background:var(--sort);color:var(--hvit);border:1px solid var(--sort);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 30px;background:var(--sort);color:var(--hvit);border:1px solid var(--sort);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
 .knapp:hover{background:var(--hvit);color:var(--sort)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,19 +30,17 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 <body>
 <style>
 .topp{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(24px,4vw,48px)}
-.mono{font:400 clamp(76px,10vw,112px)/1 "Pinyon Script",cursive;padding:0 .2em}
 h1{font-size:clamp(32px,6vw,60px);letter-spacing:.07em;text-transform:uppercase;margin:.3em 16px .35em}
 .dato{font-size:22px;padding:0 16px}
 nav{position:sticky;top:0;z-index:2;background:var(--hvit);display:flex;justify-content:center;gap:clamp(2px,3vw,30px);padding:10px 8px}
-nav a{padding:9px 7px;text-decoration:none;font-weight:600;font-size:19px;border-bottom:1px solid transparent}
+nav a{padding:9px 7px;text-decoration:none;font-weight:500;font-size:19px;border-bottom:1px solid transparent}
 nav a:hover{border-color:var(--sort)}
-.bilde{display:block;width:min(1240px,90vw);height:clamp(340px,54vw,640px);margin:14px auto 0;object-fit:cover;background:#111}
+.bilde{display:block;width:min(1240px,90vw);height:clamp(340px,54vw,640px);margin:28px auto 0;object-fit:cover;background:#111}
 @media(max-width:640px){.bilde{width:100%;height:58vh;max-height:470px;margin:0}.forside{display:flex;flex-direction:column}.forside .bilde{order:-1}nav a{font-size:18px;padding:9px 5px}}
 </style>
 <nav aria-label="Meny"><a href="#program">Program</a><a href="#praktisk">Praktisk</a><a href="#onsker">Ønskeliste</a><a href="#svar">RSVP</a></nav>
 <div class="forside" id="hjem">
 <header class="topp">
-<div class="mono" aria-hidden="true">A&amp;H</div>
 <h1>Andreas &amp; Helene</h1>
 <p class="dato">Lørdag 12. juni 2027, Oslo</p>
 <p class="dato" id="nedtelling"></p>
@@ -88,11 +85,11 @@ nav a:hover{border-color:var(--sort)}
 </section>
 
 <style>
-.program{background:var(--sort);color:var(--hvit)}
+.program{border-top:1px solid var(--strek)}
 .program ol{list-style:none;margin:0;padding:0}
-.program li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 36px;padding:32px 0;border-top:1px solid #555}
-.program h3{font-size:clamp(34px,4.4vw,46px);font-weight:400}
-.program .tid{font-size:22px;color:#cfcfcf}
+.program li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 36px;padding:32px 0;border-top:1px solid var(--strek)}
+.program h3{font-size:clamp(34px,4.4vw,46px);font-weight:300}
+.program .tid{font-size:22px;color:var(--graa)}
 .program .sted{font-size:25px;line-height:1.25}
 @media(max-width:760px){.program li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -112,7 +109,7 @@ nav a:hover{border-color:var(--sort)}
 </div></section>
 
 <style>
-.praktisk dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.praktisk{border-top:1px solid var(--strek)}.praktisk dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 .praktisk dt{font-size:28px;line-height:1.2;margin-bottom:6px}.praktisk dd{margin:0;max-width:32em;overflow-wrap:anywhere}
 @media(max-width:700px){.praktisk dl{grid-template-columns:minmax(0,1fr);gap:30px}}
 </style>
@@ -143,7 +140,7 @@ nav a:hover{border-color:var(--sort)}
 .svar .inn{max-width:760px}
 .svar form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .svar .hel{grid-column:1/-1}
-.svar label,.svar legend{font-size:21px;font-weight:600;display:block;padding:0;margin-bottom:6px}
+.svar label,.svar legend{font-size:21px;font-weight:500;display:block;padding:0;margin-bottom:6px}
 .svar small{font-size:18px;color:#444;display:block;margin-top:6px}
 .svar input:not([type=radio]),.svar textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid #767676;border-radius:0;background:var(--hvit);color:var(--sort);font:inherit}
 .svar textarea{min-height:96px;resize:vertical;display:block}
@@ -175,8 +172,8 @@ nav a:hover{border-color:var(--sort)}
 </div></section>
 </main>
 
-<style>footer{text-align:center;padding:56px 18px 64px}footer .mono{font-size:72px}</style>
-<footer><div class="mono" aria-hidden="true">A&amp;H</div><p>12. juni 2027</p><p><a href="#hjem">Til toppen</a></p></footer>
+<style>footer{text-align:center;padding:56px 18px 64px}footer .navn{font-size:36px;font-weight:300}</style>
+<footer><p class="navn">Andreas &amp; Helene</p><p>12. juni 2027</p><p><a href="#hjem">Til toppen</a></p></footer>
 
 <script>
 {
