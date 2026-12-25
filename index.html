@@ -184,7 +184,7 @@ const INFO = {
   toastmaster: { navn: 'Stian Kjelstad Hammer', epost: 'stian.hammer.skh@gmail.com' },
   svarfrist: '',                                 // f.eks. '1. april 2027'
   onsker: [],                                    // f.eks. { navn: 'Kaffekopper', lenke: 'https://...' }
-  rsvpUrl: ''                                    // adressen som tar imot svarene
+  rsvpUrl: ''                                    // nettapp-adressen fra Google, slutter på /exec
 };
 /* ------------------------------------------------------------------------------- */
 const $ = id => document.getElementById(id);
@@ -219,12 +219,12 @@ f.addEventListener('submit', async e => {
   if (!INFO.rsvpUrl) { st.textContent = 'Skjemaet er ikke koblet til ennå, så svaret ble ikke sendt.'; return; }
   $('send').disabled = true; st.textContent = 'Sender …';
   try {
-    const r = await fetch(INFO.rsvpUrl, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-    if (!r.ok) throw 0;
+    const r = await fetch(INFO.rsvpUrl, { method: 'POST', body: new URLSearchParams(data) });
+    if (!(await r.json()).ok) throw 0;
     const ja = $('ja').checked;
     f.reset(); vis();
     st.textContent = ja ? 'Svaret er sendt. Vi gleder oss til å se dere!' : 'Svaret er sendt. Takk for beskjeden, vi kommer til å savne dere.';
-  } catch { st.textContent = 'Svaret ble ikke sendt. Sjekk nettforbindelsen og prøv igjen.'; }
+  } catch { st.textContent = 'Vi fikk ikke bekreftet at svaret kom frem. Sjekk nettforbindelsen og prøv igjen.'; }
   $('send').disabled = false;
 });
 }
