@@ -3,7 +3,7 @@
 Bryllupsnettside i én fil: `index.html`. Ingen byggesteg.
 
 ## Endre innhold
-Klokkeslett, antrekk, kontaktperson, svarfrist, ønskeliste og RSVP-adresse ligger i `INFO` nederst i `index.html`.
+Klokkeslett, antrekk, toastmaster, svarfrist, ønskeliste og RSVP-adresse ligger i `INFO` nederst i `index.html`.
 
 ## Eget bilde
 Legg bildet i mappen og bytt `<svg class="bilde">…</svg>` med `<img class="bilde" src="bilde.jpg" alt="Andreas og Helene">`.

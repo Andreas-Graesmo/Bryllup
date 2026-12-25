@@ -34,12 +34,13 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .mono{font:400 clamp(76px,10vw,112px)/1 "Pinyon Script",cursive;padding:0 .2em}
 h1{font-size:clamp(32px,6vw,60px);letter-spacing:.07em;text-transform:uppercase;margin:.3em 16px .35em}
 .dato{font-size:22px;padding:0 16px}
-nav{position:sticky;top:0;z-index:2;background:var(--hvit);display:flex;justify-content:center;gap:clamp(2px,3vw,30px);padding:10px 8px;margin-top:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--hvit);display:flex;justify-content:center;gap:clamp(2px,3vw,30px);padding:10px 8px}
 nav a{padding:9px 7px;text-decoration:none;font-weight:600;font-size:19px;border-bottom:1px solid transparent}
 nav a:hover{border-color:var(--sort)}
 .bilde{display:block;width:min(1240px,90vw);height:clamp(340px,54vw,640px);margin:14px auto 0;object-fit:cover;background:#111}
 @media(max-width:640px){.bilde{width:100%;height:58vh;max-height:470px;margin:0}.forside{display:flex;flex-direction:column}.forside .bilde{order:-1}nav a{font-size:18px;padding:9px 5px}}
 </style>
+<nav aria-label="Meny"><a href="#program">Program</a><a href="#praktisk">Praktisk</a><a href="#onsker">Ønskeliste</a><a href="#svar">RSVP</a></nav>
 <div class="forside" id="hjem">
 <header class="topp">
 <div class="mono" aria-hidden="true">A&amp;H</div>
@@ -76,7 +77,6 @@ nav a:hover{border-color:var(--sort)}
 </svg>
 <!--/bilde-->
 </div>
-<nav aria-label="Meny"><a href="#program">Program</a><a href="#praktisk">Praktisk</a><a href="#onsker">Ønskeliste</a><a href="#svar">RSVP</a></nav>
 
 <main>
 <style>
@@ -113,7 +113,7 @@ nav a:hover{border-color:var(--sort)}
 
 <style>
 .praktisk dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
-.praktisk dt{font-size:28px;line-height:1.2;margin-bottom:6px}.praktisk dd{margin:0;max-width:32em}
+.praktisk dt{font-size:28px;line-height:1.2;margin-bottom:6px}.praktisk dd{margin:0;max-width:32em;overflow-wrap:anywhere}
 @media(max-width:700px){.praktisk dl{grid-template-columns:minmax(0,1fr);gap:30px}}
 </style>
 <section class="band praktisk" id="praktisk"><div class="inn">
@@ -182,9 +182,9 @@ nav a:hover{border-color:var(--sort)}
 {
 /* ---------- Fyll inn her. Tomme felt viser en nøytral tekst på siden. ---------- */
 const INFO = {
-  tider: { vielse: '', middag: '', fest: '' },   // f.eks. '14.00'
+  tider: { vielse: '13:00', middag: '16:00', fest: '21:00' },   // f.eks. '14:00'
   antrekk: '',                                   // f.eks. 'Mørk dress'
-  kontakt: '',                                   // f.eks. 'Kontakt toastmaster Kari på 000 00 000.'
+  toastmaster: { navn: 'Stian Kjelstad Hammer', epost: 'stian.hammer.skh@gmail.com' },
   svarfrist: '',                                 // f.eks. '1. april 2027'
   onsker: [],                                    // f.eks. { navn: 'Kaffekopper', lenke: 'https://...' }
   rsvpUrl: ''                                    // adressen som tar imot svarene
@@ -197,7 +197,9 @@ for (const e of document.querySelectorAll('[data-tid]')) {
   e.textContent = t ? 'Klokken ' + t : 'Klokkeslett kommer';
 }
 $('antrekk').textContent = INFO.antrekk || 'Vi legger ut antrekk her når det er bestemt.';
-$('kontakt').textContent = INFO.kontakt || 'Vi legger ut hvem dere kan kontakte når det er klart.';
+const tm = INFO.toastmaster, post = document.createElement('a');
+post.href = 'mailto:' + tm.epost; post.textContent = tm.epost;
+$('kontakt').append('Vil du holde tale, eller lurer du på noe? Kontakt toastmaster ' + tm.navn + ' på ', post, '.');
 $('frist').textContent = INFO.svarfrist ? 'Svar innen ' + INFO.svarfrist + '.' : 'Ett svar per husstand er nok.';
 
 for (const o of INFO.onsker.length ? INFO.onsker : [{ navn: 'Listen er ikke klar ennå. Kom gjerne tilbake senere.' }]) {
