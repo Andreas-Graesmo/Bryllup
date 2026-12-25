@@ -17,7 +17,7 @@ body{margin:0;background:var(--krem);color:var(--tekst);font:400 19px/1.5 "Cormo
 h1,h2,h3,p{margin:0}
 h1,h2,h3,dt{color:var(--blekk)}
 h1,h2{font-weight:300;line-height:1.08}
-h2{font-size:clamp(46px,6.4vw,68px);margin-bottom:.6em}
+h2{font-size:clamp(46px,6.4vw,68px);padding-bottom:.32em;margin-bottom:.55em;border-bottom:1px solid var(--strek)}
 h3{font-size:34px;font-weight:400;line-height:1.15}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -89,7 +89,8 @@ nav a:hover{border-color:var(--blekk)}
 
 <style>
 .program ol{list-style:none;margin:0;padding:0}
-.program li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 36px;padding:32px 0;border-top:1px solid var(--strek)}
+.program li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 36px;padding:0 0 48px}
+.program li:last-child{padding-bottom:0}
 .program h3{margin-bottom:6px}
 .program .tid,.program .sted{font-weight:500;color:var(--blekk)}
 @media(max-width:760px){.program li{grid-template-columns:minmax(0,1fr)}}
@@ -125,10 +126,9 @@ nav a:hover{border-color:var(--blekk)}
 </div></section>
 
 <style>
-.onsker .inn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px}
-.onsker ul{list-style:none;margin:28px 0 0;padding:0}.onsker li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--strek)}
-.onsker h2{margin:0}
-@media(max-width:760px){.onsker .inn{grid-template-columns:minmax(0,1fr)}}
+.onsker p{max-width:34em}
+.onsker ul{list-style:none;margin:14px 0 0;padding:0;max-width:34em}.onsker li{display:flex;justify-content:space-between;gap:20px;padding:8px 0}
+
 </style>
 <section class="band onsker" id="onsker"><div class="inn">
 <h2>Ønskeliste</h2>
@@ -156,7 +156,7 @@ nav a:hover{border-color:var(--blekk)}
 </style>
 <section class="band svar" id="svar"><div class="inn">
 <h2>Kommer dere?</h2>
-<p id="frist" style="margin:-1em 0 28px"></p>
+<p id="frist" style="margin:0 0 28px"></p>
 <form id="skjema">
 <div><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required></div>
 <div><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" required></div>
