@@ -89,11 +89,12 @@ nav a:hover{border-color:var(--blekk)}
 </section>
 
 <style>
-.program ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.program ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
 .program li{display:flex;flex-direction:column;gap:14px}
 .program h3{margin-bottom:6px}
 .program .tid,.program .sted{font-weight:500;color:var(--blekk)}
-@media(max-width:760px){.program ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.program ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.program ol{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band program" id="program"><div class="inn">
 <h2>Program</h2>
@@ -101,8 +102,11 @@ nav a:hover{border-color:var(--blekk)}
 <li><div><h3>Vielse</h3><p class="tid" data-tid="vielse"></p></div>
 <div><p class="sted">Uranienborg kirke</p><p>Holtegata 15, 0259 Oslo</p><p><a href="https://www.google.com/maps/search/?api=1&query=Uranienborg+kirke+Holtegata+15+Oslo">Vis i kart</a></p></div>
 <p>Kirken ble innviet i 1886 og er kjent for glassmaleriene til Emanuel Vigeland. Finn plassen din i god tid før klokkene ringer.</p></li>
+<li><div><h3>Aperitiff</h3><p class="tid" data-tid="aperitiff"></p></div>
+<div><p class="sted">Terrassen til Ekspedisjonshallen, Sommerro</p><p>Sommerrogata 1, 0255 Oslo</p><p><a href="https://www.google.com/maps/dir/?api=1&origin=Uranienborg+kirke+Oslo&destination=Sommerro+Sommerrogata+1+Oslo&travelmode=walking">Gangvei fra kirken</a></p></div>
+<p>Etter vielsen samles vi ute på terrassen til hotellets brasseri og skåler før middagen.</p></li>
 <li><div><h3>Middag</h3><p class="tid" data-tid="middag"></p></div>
-<div><p class="sted">Krohgsalen, Sommerro</p><p>Sommerrogata 1, 0255 Oslo</p><p><a href="https://www.google.com/maps/dir/?api=1&origin=Uranienborg+kirke+Oslo&destination=Sommerro+Sommerrogata+1+Oslo&travelmode=walking">Gangvei fra kirken</a></p></div>
+<div><p class="sted">Krohgsalen, Sommerro</p><p>I samme hus som aperitiffen</p></div>
 <p>Salen ligger i tredje etasje og var en gang kantine for de ansatte i Oslo Lysverker. Se opp: Per Krohg har malt taket.</p></li>
 <li><div><h3>Fest</h3><p class="tid" data-tid="fest"></p></div>
 <div><p class="sted">Lysverker Scene, Sommerro</p><p>I samme hus som middagen</p></div>
@@ -179,7 +183,7 @@ nav a:hover{border-color:var(--blekk)}
 {
 /* ---------- Fyll inn her. Tomme felt viser en nøytral tekst på siden. ---------- */
 const INFO = {
-  tider: { vielse: '13:00', middag: '16:00', fest: '21:00' },   // f.eks. '14:00'
+  tider: { vielse: '13:00', aperitiff: '15:00', middag: '16:00', fest: '21:00' },   // f.eks. '14:00'
   antrekk: '',                                   // f.eks. 'Mørk dress'
   toastmaster: { navn: 'Stian Kjelstad Hammer', epost: 'stian.hammer.skh@gmail.com' },
   svarfrist: '',                                 // f.eks. '1. april 2027'
