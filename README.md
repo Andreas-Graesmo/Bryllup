@@ -5,8 +5,8 @@ Bryllupsnettside i én fil: `index.html`. Ingen byggesteg.
 ## Endre innhold
 Klokkeslett, antrekk, toastmaster, svarfrist, ønskeliste og RSVP-adresse ligger i `INFO` nederst i `index.html`.
 
-## Eget bilde
-Legg bildet i mappen og bytt `<svg class="bilde">…</svg>` med `<img class="bilde" src="bilde.jpg" alt="Helene og Andreas">`.
+## Bilde
+Illustrasjonen øverst er `oss.webp`. Bakgrunnen i bildet er justert til kremfargen på siden (`#fbf7ee`). Endres bakgrunnsfargen, må bildet justeres også.
 
 ## RSVP til Google-regneark
 Må gjøres på en datamaskin.
