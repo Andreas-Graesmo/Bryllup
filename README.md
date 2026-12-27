@@ -5,9 +5,6 @@ Bryllupsnettside i én fil: `index.html`. Ingen byggesteg.
 ## Endre innhold
 Klokkeslett, antrekk, toastmaster, svarfrist, ønskeliste og RSVP-adresse ligger i `INFO` nederst i `index.html`.
 
-## Bilde
-Illustrasjonen øverst er `oss.webp`. Bakgrunnen i bildet er justert til kremfargen på siden (`#fbf7ee`). Endres bakgrunnsfargen, må bildet justeres også.
-
 ## RSVP til Google-regneark
 Må gjøres på en datamaskin.
 
