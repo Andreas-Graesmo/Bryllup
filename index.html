@@ -106,7 +106,7 @@ nav a:hover{border-color:var(--blekk)}
 .onsker li{flex:0 1 330px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow-wrap:anywhere}
 .onsker .merke{font-weight:500;color:var(--blekk)}
 .onsker .opptatt h3{font-weight:300}
-.onsker .knapp{margin-top:6px}
+.onsker .knapp{margin-top:6px}.onsker #visres{margin-top:18px}
 .onsker .lett{background:none;color:var(--blekk)}.onsker .lett:hover{background:var(--blekk);color:var(--krem)}
 .onsker .knapp:disabled{opacity:.6;cursor:default}
 .onsker form{width:100%;display:grid;gap:14px;margin-top:6px}
@@ -117,7 +117,8 @@ nav a:hover{border-color:var(--blekk)}
 <section class="band onsker" id="onsker"><div class="inn">
 <h2>Ønskeliste</h2>
 <p class="intro">Det viktigste for oss er at dere kommer. For dere som vil gi en gave, samler vi ønskene våre her.</p>
-<p class="intro" id="reservertekst" hidden>Reserver det dere vil gi, så unngår vi doble gaver. Navnet vises ikke på siden.</p>
+<div id="reservering" hidden><p class="intro">Reservasjonene er skjult, så Helene og Andreas ikke ser hva de får. Trykk på knappen for å se hva som er ledig, og for å reservere. Navnet vises ikke på siden.</p>
+<button class="knapp lett" id="visres" type="button"></button></div>
 <ul id="liste"></ul>
 <p id="listestatus" role="status"></p>
 </div></section>
@@ -189,7 +190,7 @@ $('frist').textContent = INFO.svarfrist ? 'Svar innen ' + INFO.svarfrist + '.' :
 /* Ønskeliste. Gaver og reservasjoner ligger i regnearket. Nettleseren husker koder for egne reservasjoner, så de kan angres. */
 const el = (tag, tekst, klasse) => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; if (klasse) e.className = klasse; return e; };
 const ls = $('listestatus'), NOKKEL = 'onskeliste-koder';
-let koder = [], apen = '', opptatt = false;
+let koder = [], apen = '', opptatt = false, synlig = false, siste = [];
 try { koder = JSON.parse(localStorage.getItem(NOKKEL)) || []; } catch {}
 const husk = kode => { koder.push(kode); try { localStorage.setItem(NOKKEL, JSON.stringify(koder)); } catch {} };
 const nyKode = () => 'k-' + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
@@ -220,13 +221,19 @@ async function endre(felt, takk) {
 }
 
 function tegn(onsker) {
-  $('reservertekst').hidden = !onsker.length;
+  siste = onsker;
+  $('reservering').hidden = !onsker.some(o => o.kanReserveres !== false);
+  $('visres').textContent = synlig ? 'Skjul reservasjoner' : 'Vis reservasjoner';
   $('liste').replaceChildren(...onsker.map(o => {
     const li = el('li'), egne = o.mine.reduce((sum, m) => sum + m.antall, 0);
     li.append(el('h3', o.navn));
     if (o.beskrivelse) li.append(el('p', o.beskrivelse));
     if (o.pris) li.append(el('p', o.pris));
     if (/^https?:\/\//i.test(o.lenke)) { const a = el('a', 'Se gaven'); a.href = o.lenke; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Se gaven: ' + o.navn); li.append(a); }
+    if (!synlig || (o.kanReserveres === false && !egne)) {
+      if (o.antall > 1 && o.kanReserveres !== false) li.append(el('p', 'Vi ønsker oss ' + o.antall));
+      return li;
+    }
     if (egne) li.append(el('p', o.antall > 1 ? 'Du har reservert ' + egne + ' av ' + o.antall : 'Du har reservert denne', 'merke'));
     else if (!o.ledig) { li.className = 'opptatt'; li.append(el('p', 'Reservert', 'merke')); }
     if (o.ledig && o.antall > 1) li.append(el('p', o.ledig + ' av ' + o.antall + ' ledig'));
@@ -245,6 +252,8 @@ function tegn(onsker) {
     return li;
   }));
 }
+
+$('visres').onclick = () => { if (opptatt) return; synlig = !synlig; apen = ''; ls.textContent = ''; tegn(siste); };
 
 function skjemaFor(o, onsker) {
   const s = el('form'), navn = el('input'), antall = el('input');

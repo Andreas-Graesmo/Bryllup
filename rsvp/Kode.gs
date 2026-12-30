@@ -6,7 +6,7 @@
 const ARK = 'RSVP';
 const KOLONNER = ['Tidspunkt', 'Gjest', 'Kommer', 'Svart av', 'E-post', 'Allergier', 'Hilsen'];
 const ONSKER = 'Ønsker';
-const ONSKE_KOLONNER = ['Gave', 'Beskrivelse', 'Pris', 'Lenke', 'Antall', 'ID (fylles ut automatisk)'];
+const ONSKE_KOLONNER = ['Gave', 'Beskrivelse', 'Pris', 'Lenke', 'Antall', 'ID (fylles ut automatisk)', 'Kan reserveres (Ja/Nei)'];
 const RESERVASJONER = 'Reservasjoner';
 const RESERVASJON_KOLONNER = ['Tidspunkt', 'Gave', 'Antall', 'Reservert av', 'Gave-ID', 'Kode'];
 
@@ -71,6 +71,7 @@ function reserver(p) {
   if (reservasjoner.some(r => r.kode === kode)) return '';   // samme forsøk sendt på nytt
   const onske = hentOnsker().find(o => o.id === p.id);
   if (!onske) return 'Gaven finnes ikke lenger på listen.';
+  if (!onske.kanReserveres) return 'Denne gaven trenger ikke å reserveres.';
   const ledig = onske.antall - reservasjoner.filter(r => r.id === onske.id).reduce((sum, r) => sum + r.antall, 0);
   if (ledig < 1) return 'Noen andre rakk å reservere denne gaven først.';
   if (antall > ledig) return 'Det er bare ' + ledig + ' igjen av denne gaven.';
@@ -106,7 +107,8 @@ function hentOnsker() {
     }
     brukt[id] = true;
     onsker.push({ id: id, navn: r[0].trim(), beskrivelse: r[1].trim(), pris: r[2].trim(), lenke: r[3].trim(),
-      antall: Math.max(1, Math.floor(Number(r[4])) || 1) });
+      antall: Math.max(1, Math.floor(Number(r[4])) || 1),
+      kanReserveres: r[6].trim().toLowerCase() !== 'nei' });   // tomt felt betyr ja
   });
   return onsker;
 }
@@ -124,6 +126,9 @@ function hentArk(navn, kolonner) {
     ark.getRange(1, 1, 1, kolonner.length).setValues([kolonner]).setFontWeight('bold');
     ark.setFrozenRows(1);
     if (navn === RESERVASJONER) ark.hideSheet();   // så dere ikke ser hvem som gir hva ved et uhell
+  } else if (ark.getLastColumn() < kolonner.length) {
+    // Regneark laget med en eldre versjon får de nye kolonnene til høyre.
+    ark.getRange(1, 1, 1, kolonner.length).setValues([kolonner]).setFontWeight('bold');
   }
   return ark;
 }
@@ -136,6 +141,24 @@ function rens(verdi, maks) {
 
 function svar(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Lager menyen «Bryllup» i regnearket og skjuler reservasjonene hver gang det åpnes.
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Bryllup')
+    .addItem('Vis reservasjoner', 'visReservasjoner')
+    .addItem('Skjul reservasjoner', 'skjulReservasjoner')
+    .addToUi();
+  skjulReservasjoner();
+}
+
+function visReservasjoner() {
+  hentArk(RESERVASJONER, RESERVASJON_KOLONNER).showSheet().activate();
+}
+
+function skjulReservasjoner() {
+  const ark = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RESERVASJONER);
+  if (ark) ark.hideSheet();
 }
 
 // Kjør denne én gang fra Apps Script for å gi tilgang og lage arkene.

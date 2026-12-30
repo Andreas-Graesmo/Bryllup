@@ -26,8 +26,11 @@ Skriv én gave per rad i fanen «Ønsker». Bare «Gave» må fylles ut. Endring
 
 - **Antall:** hvor mange dere ønsker dere. Tomt felt betyr én. Gjester kan reservere noen av dem.
 - **Lenke:** må starte med `https://`.
+- **Kan reserveres:** skriv «Nei» for pengegaver og annet flere kan gi. Da vises gaven uten reservering. Tomt felt betyr ja.
 - **ID:** fylles ut automatisk. Ikke endre den, for den knytter reservasjonene til gaven.
 
-Siden viser bare at en gave er reservert, ikke av hvem. Navnene ligger i fanen «Reservasjoner», som er skjult så overraskelsen ikke ryker. Finn den under Vis > Skjulte ark når dere skal skrive takkekort.
+Reservasjonene er skjult på siden til noen trykker «Vis reservasjoner», og skjules igjen når siden lastes på nytt. Siden viser aldri hvem som har reservert.
+
+Navnene ligger i fanen «Reservasjoner». Den skjules hver gang regnearket åpnes. Velg Bryllup > Vis reservasjoner i menyen når dere skal skrive takkekort.
 
 Gjester kan angre i samme nettleser som de reserverte fra. Ellers slettes reservasjonen ved å slette raden i «Reservasjoner». Slett hele raden, ikke bare innholdet.
