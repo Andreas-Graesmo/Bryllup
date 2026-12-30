@@ -101,13 +101,25 @@ nav a:hover{border-color:var(--blekk)}
 </div></section>
 
 <style>
-.onsker p{max-width:34em;margin:auto}
-.onsker ul{list-style:none;margin:14px auto 0;padding:0;max-width:34em}.onsker li{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:8px 0}
-
+.onsker .intro{max-width:34em;margin:auto}
+.onsker ul{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:44px 32px}
+.onsker li{flex:0 1 330px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow-wrap:anywhere}
+.onsker .merke{font-weight:500;color:var(--blekk)}
+.onsker .opptatt h3{font-weight:300}
+.onsker .knapp{margin-top:6px}
+.onsker .lett{background:none;color:var(--blekk)}.onsker .lett:hover{background:var(--blekk);color:var(--krem)}
+.onsker .knapp:disabled{opacity:.6;cursor:default}
+.onsker form{width:100%;display:grid;gap:14px;margin-top:6px}
+.onsker label{color:var(--blekk);font-weight:500}
+.onsker input{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 14px;border:1px solid #6b8295;border-radius:0;background:#fffdf9;color:var(--blekk);font:inherit;text-align:center}
+.onsker #listestatus{position:sticky;bottom:0;background:var(--krem);padding:12px 0;margin:20px auto 0;font-weight:500;color:var(--blekk)}.onsker #listestatus:empty{display:none}
 </style>
 <section class="band onsker" id="onsker"><div class="inn">
 <h2>Ønskeliste</h2>
-<div><p>Det viktigste for oss er at dere kommer. For dere som vil gi en gave, samler vi ønskene våre her.</p><ul id="liste"></ul></div>
+<p class="intro">Det viktigste for oss er at dere kommer. For dere som vil gi en gave, samler vi ønskene våre her.</p>
+<p class="intro" id="reservertekst" hidden>Reserver det dere vil gi, så unngår vi doble gaver. Navnet vises ikke på siden.</p>
+<ul id="liste"></ul>
+<p id="listestatus" role="status"></p>
 </div></section>
 
 <style>
@@ -158,8 +170,7 @@ const INFO = {
   antrekk: '',                                   // f.eks. 'Mørk dress'
   toastmaster: { navn: 'Stian Kjelstad Hammer', epost: 'stian.hammer.skh@gmail.com' },
   svarfrist: '',                                 // f.eks. '1. april 2027'
-  onsker: [],                                    // f.eks. { navn: 'Kaffekopper', lenke: 'https://...' }
-  rsvpUrl: ''                                    // nettapp-adressen fra Google, slutter på /exec
+  rsvpUrl: ''                                    // nettapp-adressen fra Google, slutter på /exec. Brukes til RSVP og ønskeliste
 };
 /* ------------------------------------------------------------------------------- */
 const $ = id => document.getElementById(id);
@@ -174,11 +185,93 @@ post.href = 'mailto:' + tm.epost; post.textContent = tm.epost;
 $('kontakt').append('Vil du holde tale, eller lurer du på noe? Kontakt toastmaster ' + tm.navn + ' på ', post, '.');
 $('frist').textContent = INFO.svarfrist ? 'Svar innen ' + INFO.svarfrist + '.' : 'Ett svar per husstand er nok.';
 
-for (const o of INFO.onsker.length ? INFO.onsker : [{ navn: 'Listen er ikke klar ennå. Kom gjerne tilbake senere.' }]) {
-  const li = document.createElement('li'), s = document.createElement('span');
-  s.textContent = o.navn; li.append(s);
-  if (o.lenke) { const a = document.createElement('a'); a.href = o.lenke; a.textContent = 'Se gaven'; li.append(a); }
-  $('liste').append(li);
+/* Ønskeliste. Gaver og reservasjoner ligger i regnearket. Nettleseren husker koder for egne reservasjoner, så de kan angres. */
+const el = (tag, tekst, klasse) => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; if (klasse) e.className = klasse; return e; };
+const ls = $('listestatus'), NOKKEL = 'onskeliste-koder';
+let koder = [], apen = '', opptatt = false;
+try { koder = JSON.parse(localStorage.getItem(NOKKEL)) || []; } catch {}
+const husk = kode => { koder.push(kode); try { localStorage.setItem(NOKKEL, JSON.stringify(koder)); } catch {} };
+const nyKode = () => 'k-' + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+const forsok = {};   // samme kode ved nytt forsøk, så en gave ikke reserveres to ganger
+
+async function kall(felt) {
+  const r = await fetch(INFO.rsvpUrl, { method: 'POST', body: new URLSearchParams({ ...felt, koder: koder.join(',') }) });
+  const d = await r.json();
+  if (!Array.isArray(d.onsker)) throw 0;
+  return d;
+}
+
+async function endre(felt, takk) {
+  if (opptatt) return;
+  opptatt = true; ls.textContent = 'Lagrer …';
+  const knapper = [...$('liste').querySelectorAll('button')];
+  knapper.forEach(k => k.disabled = true);
+  try {
+    const d = await kall(felt);
+    apen = ''; if (felt.id) delete forsok[felt.id];
+    tegn(d.onsker);
+    ls.textContent = d.ok ? takk : d.feil;
+  } catch {
+    knapper.forEach(k => k.disabled = false);
+    ls.textContent = 'Vi fikk ikke bekreftet at endringen ble lagret. Sjekk nettforbindelsen og prøv igjen.';
+  }
+  opptatt = false;
+}
+
+function tegn(onsker) {
+  $('reservertekst').hidden = !onsker.length;
+  $('liste').replaceChildren(...onsker.map(o => {
+    const li = el('li'), egne = o.mine.reduce((sum, m) => sum + m.antall, 0);
+    li.append(el('h3', o.navn));
+    if (o.beskrivelse) li.append(el('p', o.beskrivelse));
+    if (o.pris) li.append(el('p', o.pris));
+    if (/^https?:\/\//i.test(o.lenke)) { const a = el('a', 'Se gaven'); a.href = o.lenke; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Se gaven: ' + o.navn); li.append(a); }
+    if (egne) li.append(el('p', o.antall > 1 ? 'Du har reservert ' + egne + ' av ' + o.antall : 'Du har reservert denne', 'merke'));
+    else if (!o.ledig) { li.className = 'opptatt'; li.append(el('p', 'Reservert', 'merke')); }
+    if (o.ledig && o.antall > 1) li.append(el('p', o.ledig + ' av ' + o.antall + ' ledig'));
+    if (egne) {
+      const b = el('button', 'Angre reservasjonen', 'knapp lett'); b.type = 'button';
+      b.setAttribute('aria-label', 'Angre reservasjonen: ' + o.navn);
+      b.onclick = () => endre({ handling: 'angre', kode: o.mine.map(m => m.kode).join(',') }, 'Reservasjonen er slettet.');
+      li.append(b);
+    } else if (o.ledig && apen === o.id) li.append(skjemaFor(o, onsker));
+    else if (o.ledig) {
+      const b = el('button', 'Reserver', 'knapp'); b.type = 'button';
+      b.setAttribute('aria-label', 'Reserver: ' + o.navn);
+      b.onclick = () => { if (opptatt) return; apen = o.id; ls.textContent = ''; tegn(onsker); $('liste').querySelector('input').focus(); };
+      li.append(b);
+    }
+    return li;
+  }));
+}
+
+function skjemaFor(o, onsker) {
+  const s = el('form'), navn = el('input'), antall = el('input');
+  const felt = (tekst, inn) => { const l = el('label', tekst); l.append(inn); s.append(l); };
+  navn.required = true; navn.maxLength = 200; navn.autocomplete = 'name';
+  felt('Navnet ditt', navn);
+  Object.assign(antall, { type: 'number', min: 1, max: o.ledig, value: 1, required: true });
+  if (o.ledig > 1) felt('Hvor mange?', antall);
+  const send = el('button', 'Bekreft', 'knapp'), avbryt = el('button', 'Avbryt', 'knapp lett');
+  avbryt.type = 'button'; avbryt.onclick = () => { apen = ''; ls.textContent = ''; tegn(onsker); };
+  s.append(send, avbryt);
+  s.onsubmit = e => {
+    e.preventDefault();
+    if (opptatt) return;
+    if (!navn.value.trim()) { navn.value = ''; navn.reportValidity(); return; }
+    if (!forsok[o.id]) husk(forsok[o.id] = nyKode());
+    endre({ handling: 'reserver', id: o.id, navn: navn.value, antall: antall.value, kode: forsok[o.id] }, 'Takk! ' + o.navn + ' er reservert. Du kan angre herfra i samme nettleser.');
+  };
+  return s;
+}
+
+const IKKE_KLAR = 'Listen er ikke klar ennå. Kom gjerne tilbake senere.';
+if (!INFO.rsvpUrl) ls.textContent = IKKE_KLAR;
+else {
+  ls.textContent = 'Henter ønskelisten …';
+  kall({ handling: 'liste' })
+    .then(d => { tegn(d.onsker); ls.textContent = d.onsker.length ? '' : IKKE_KLAR; })
+    .catch(() => { ls.textContent = 'Vi fikk ikke hentet ønskelisten. Last siden på nytt for å prøve igjen.'; });
 }
 
 const n = new Date(), dager = Math.round((Date.UTC(2027, 5, 12) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
